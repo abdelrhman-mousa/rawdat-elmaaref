@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>روضة المعارف النموذجية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{color-scheme:light;--bg:#fbf7fd;--card:#fff;--ink:#2b1a36;--mute:#7a6786;--brand:#8e44ad;--b2:#f3e6f9;--ok:#2e8b6e;--warn:#b7791f;--bad:#c0392b;--line:#e6d7ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 'Readex Pro',Tahoma,Arial,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:12px 14px 40px}header{display:flex;align-items:center;gap:10px;padding:8px 0}
+header img{width:48px;height:48px;border-radius:12px;object-fit:cover}h1{font-size:18px;margin:0}h2{font-size:16px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+button,.btn{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:var(--brand);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+button.g{background:var(--b2);color:var(--brand)}button.ok{background:var(--ok)}button.w{background:var(--warn)}
+input,select{font:inherit;width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+label{display:block;font-size:13px;color:var(--mute);margin:8px 0 3px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:110px}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.names button{background:#fff;color:var(--ink);border:1px solid var(--line)}.names button.on{background:var(--b2);border-color:var(--brand);font-weight:600}
+.msg{margin-top:10px;padding:10px;border-radius:10px;background:var(--b2)}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--mute);font-weight:400}
+.tag{padding:2px 8px;border-radius:20px;font-size:12px;background:var(--b2)}.tag.bad{color:var(--bad)}.tag.ok{color:var(--ok)}.tag.w{color:var(--warn)}
+.k{display:grid;grid-template-columns:1fr 1fr;gap:8px}.k div{background:var(--bg);border-radius:10px;padding:10px}.k b{display:block;font-size:20px}.k span{font-size:12px;color:var(--mute)}
+.sub{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.sub button{flex:none;background:#fff;color:var(--ink);border:1px solid var(--line)}.sub button.on{background:var(--brand);color:#fff}
+.grp{font-size:13px;color:var(--mute);margin:10px 0 6px}
+</style></head><body><div class="wrap">
+<header><img src="logo.jpeg" alt="" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='logo.jpg'}else{this.style.display='none'}"><h1>روضة المعارف النموذجية</h1></header><div id="v"></div></div>
+<script>
+// ===== ضعي هنا بيانات مشروعك من Supabase > Project Settings > API =====
+const URL_='https://coqxsvdeztouxsallipf.supabase.co',KEY_='sb_publishable_Jkh3i7NrgI0l75vfrdeNbQ_NMoRkcse';
+let sb=null;
+try{sb=supabase.createClient(URL_,KEY_)}catch(e){document.getElementById('v').innerHTML='<div class="card"><div class="msg bad">لم يبدأ النظام. تأكدي من لصق رابط المشروع والمفتاح أعلى الملف مكان https://coqxsvdeztouxsallipf.supabase.co و sb_publishable_Jkh3i7NrgI0l75vfrdeNbQ_NMoRkcse، ومن وجود إنترنت.<br><small>'+String(e.message)+'</small></div></div>'}
+const $=s=>document.querySelector(s),p2=n=>String(n).padStart(2,'0');
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const m=t=>{const a=String(t).split(':');return +a[0]*60+ +a[1]},hm=t=>t?String(t).slice(0,5):'-';
+const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'});
+const nowMin=()=>m(new Date().toLocaleTimeString('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit'}));
+const addD=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return x.toLocaleDateString('en-CA')};
+const wk=d=>addD(d,-((new Date(d+'T12:00').getDay()+1)%7));
+const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const msg=(id,t,c='bad')=>{const e=$('#'+id);if(e)e.innerHTML=`<div class="msg ${c}">${esc(t)}</div>`};
+const err=e=>(e&&e.message)||'حدث خطأ';
+const V=h=>$('#v').innerHTML=h;
+function stat(s,recs,lv,hol,adj,mk,rate){
+ const R=recs.filter(r=>r.staff_id==s.id&&r.day.startsWith(mk));let late=0,lc=0,early=0;
+ R.forEach(r=>{const l=m(r.in_t)-m(s.start_t);if(l>s.grace){late+=l;lc++}if(r.out_t){const e=m(s.end_t)-m(r.out_t);if(e>0)early+=e}});
+ const L=new Set(lv.filter(x=>x.staff_id==s.id).map(x=>x.day)),H=new Set(hol.map(x=>x.day)),P=new Set(R.map(r=>r.day)),ab=[],t=today();
+ const[y,mo]=mk.split('-').map(Number),n=new Date(y,mo,0).getDate();
+ for(let d=1;d<=n;d++){const k=mk+'-'+p2(d);if(k>=t)break;if(new Date(k+'T12:00').getDay()===5)continue;if(!P.has(k)&&!L.has(k)&&!H.has(k))ab.push(k)}
+ const a=adj.filter(x=>x.staff_id==s.id&&x.day.startsWith(mk)).reduce((q,x)=>q+Number(x.amount),0);
+ const ded=(late+early)*Number(rate)+a;return{R,late,lc,early,ab,a,ded,net:Number(s.salary)-ded}}
+const tst=(p,types)=>p.status==='confirmed'?['مؤكد','ok']:(p.status==='rejected'||today()>addD(p.day,1))?['لم تنشر','bad']:['بانتظار التأكيد','w'];
+
+// ===== شاشة التسجيل =====
+let ks=null;
+async function kiosk(){
+ const tok=ls('dev');if(!tok)return V('<div class="card">هذا الجهاز غير مفعّل. اطلبي من الإدارة رابط التفعيل.</div>');
+ const{data,error}=await sb.rpc('kiosk_staff',{tok});if(error)return V(`<div class="card"><div class="msg bad">${esc(err(error))}</div></div>`);
+ V(`<div class="card"><h2>أهلاً بكِ، يرجى اختيار اسمك وإدخال الرقم السري</h2>${[['مديرة','الإدارة'],['مدرسة','المدرسات'],['مساعدة','المساعدات']].map(([c,t])=>`<div class="grp">${t}</div><div class="names">${data.filter(s=>s.cat===c).map(s=>`<button class="${ks==s.id?'on':''}" onclick="ks=${s.id};kiosk()">${esc(s.name)}</button>`).join('')}</div>`).join('')}
+ <label>الرقم السري</label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
+ <div class="row" style="margin-top:12px"><button class="ok" onclick="punch('in')">تسجيل الحضور</button><button class="w" onclick="punch('out')">تسجيل الانصراف</button></div><div id="km"></div></div>`)}
+async function punch(kind){
+ if(!ks)return msg('km','يرجى اختيار الاسم أولاً.');
+ const{data,error}=await sb.rpc('punch',{tok:ls('dev'),sid:ks,p:$('#pin').value,kind});$('#pin').value='';
+ if(error)return msg('km',err(error));
+ msg('km',kind==='in'?`تم تسجيل حضورك الساعة ${data.time}. ${data.late>data.grace?'سُجّل تأخير '+data.late+' دقيقة.':'نتمنى لكِ يوماً موفقاً.'}`:`تم تسجيل انصرافك الساعة ${data.time}. ${data.early>0?'سُجّل انصراف مبكر '+data.early+' دقيقة.':'شكراً لجهودكِ.'}`,'ok')}
+
+// ===== الملف الشخصي =====
+let PD=null,PW='',pm=today().slice(0,7);
+async function profile(){
+ if(PD)return drawP();
+ const{data}=await sb.rpc('staff_names');
+ V(`<div class="card"><h2>الدخول إلى الملف الشخصي</h2><label>الاسم</label><select id="pn">${(data||[]).map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select><label>كلمة المرور</label><input id="pw" type="password" autocomplete="off"><button style="width:100%;margin-top:12px" onclick="loginP()">تسجيل الدخول</button><div id="pmsg"></div></div>`)}
+async function loginP(){PW=$('#pw').value;const{data,error}=await sb.rpc('staff_login',{sid:+$('#pn').value,pw:PW});if(error)return msg('pmsg',err(error));PD=data;drawP()}
+async function reloadP(){const{data}=await sb.rpc('staff_login',{sid:PD.staff.id,pw:PW});if(data)PD=data;drawP()}
+function drawP(){
+ const s=PD.staff,a=stat(s,PD.records,PD.leaves,PD.holidays,PD.adj,pm,PD.rate),t=PD.today,w=wk(t),mgr=s.cat==='مديرة';
+ const mons=[t.slice(0,7),addD(t.slice(0,7)+'-01',-1).slice(0,7)];
+ const plan=PD.plan.filter(p=>p.week===w);
+ V(`<div class="card"><h2>${esc(s.name)}</h2><div style="color:var(--mute);font-size:13px">الدوام ${hm(s.start_t)} – ${hm(s.end_t)}، السماح ${s.grace} دقائق</div>
+ <label>الشهر</label><select onchange="pm=this.value;drawP()">${mons.map(x=>`<option ${x===pm?'selected':''}>${x}</option>`).join('')}</select></div>
+ ${mgr?'':`<div class="card"><h2>الراتب</h2><div class="k"><div><b>${s.salary}</b><span>الأساسي</span></div><div><b>${a.ded}</b><span>إجمالي الخصومات</span></div><div><b>${a.net}</b><span>الصافي المتوقع</span></div><div><b>${a.late+a.early}</b><span>دقائق التأخير والانصراف المبكر</span></div></div></div>`}
+ <div class="card"><h2>أيام الغياب بدون إذن (${a.ab.length})</h2>${a.ab.length?a.ab.map(d=>`<span class="tag bad">${d}</span> `).join(''):'لا يوجد'}</div>
+ <div class="card"><h2>سجل الحضور</h2><div class="sc"><table><tr><th>التاريخ</th><th>الحضور</th><th>الانصراف</th><th>الحالة</th></tr>${a.R.slice().reverse().map(r=>{const l=m(r.in_t)-m(s.start_t),e=r.out_t?m(s.end_t)-m(r.out_t):0;return`<tr><td>${r.day}</td><td>${hm(r.in_t)}</td><td>${hm(r.out_t)}</td><td>${l>s.grace?`<span class="tag bad">تأخير ${l} د</span>`:'<span class="tag ok">منتظمة</span>'} ${e>0?`<span class="tag w">انصراف مبكر ${e} د</span>`:''}</td></tr>`}).join('')}</table></div></div>
+ ${mgr?'':`<div class="card"><h2>نشر الأنشطة (أسبوع ${w})</h2>${plan.length?`<div class="sc"><table><tr><th>المهمة</th><th>المطلوب</th><th>مؤكد</th><th>بانتظار التأكيد</th></tr>${plan.map(p=>{const q=PD.posts.filter(x=>x.type_id===p.type_id&&x.day>=w&&x.day<addD(w,7));return`<tr><td>${esc((PD.types.find(x=>x.id===p.type_id)||{}).name)}</td><td>${p.times}</td><td>${q.filter(x=>x.status==='confirmed').length}</td><td>${q.filter(x=>tst(x)[0]==='بانتظار التأكيد').length}</td></tr>`}).join('')}</table></div>`:'<div style="color:var(--mute)">لم تحدد الإدارة مهام هذا الأسبوع.</div>'}
+ <div class="grp">سجّلي "تم النشر" بعد النشر في الجروب:</div><div class="names">${PD.types.map(x=>`<button onclick="post(${x.id})">${esc(x.name)}</button>`).join('')}</div><div id="tm"></div>
+ <div class="sc" style="margin-top:8px"><table><tr><th>اليوم</th><th>المهمة</th><th>الحالة</th></tr>${PD.posts.filter(x=>x.day.startsWith(pm)).reverse().map(x=>{const z=tst(x);return`<tr><td>${x.day}</td><td>${esc((PD.types.find(y=>y.id===x.type_id)||{}).name)}</td><td><span class="tag ${z[1]}">${z[0]}</span></td></tr>`}).join('')}</table></div></div>`}
+ <div class="card"><h2>تغيير كلمة المرور</h2><input id="np" type="password" placeholder="الجديدة (6 خانات على الأقل)"><button style="width:100%;margin-top:10px" onclick="chgP()">حفظ</button><div id="cm"></div></div>
+ <button class="g" style="width:100%" onclick="PD=null;PW='';profile()">تسجيل الخروج</button>`)}
+async function post(tid){const{error}=await sb.rpc('staff_post',{sid:PD.staff.id,pw:PW,tid});if(error)return msg('tm',err(error));reloadP()}
+async function chgP(){const np=$('#np').value;const{error}=await sb.rpc('staff_chg_pass',{sid:PD.staff.id,pw:PW,np});if(error)return msg('cm',err(error));PW=np;msg('cm','تم تغيير كلمة المرور.','ok')}
+
+// ===== لوحة الإدارة =====
+let D={},sub='now',mk=today().slice(0,7);
+const nm=id=>(D.staff.find(s=>s.id==id)||{}).name||'';
+const tn=id=>(D.task_types.find(s=>s.id==id)||{}).name||'';
+async function admin(){const{data}=await sb.auth.getSession();if(!data.session)return V(`<div class="card"><h2>دخول الإدارة</h2><label>الإيميل</label><input id="ae" type="email"><label>كلمة المرور</label><input id="ap" type="password"><button style="width:100%;margin-top:12px" onclick="loginA()">تسجيل الدخول</button><div id="am"></div></div>`);loadA()}
+async function loginA(){const{error}=await sb.auth.signInWithPassword({email:$('#ae').value.trim(),password:$('#ap').value});if(error)return msg('am','بيانات الدخول غير صحيحة.');loadA()}
+async function loadA(){
+ const T=['settings','staff','records','leaves','holidays','adjustments','task_types','task_plan','task_posts','devices'];
+ const r=await Promise.all(T.map(t=>sb.from(t).select('*').order(t==='leaves'||t==='holidays'?'day':'id')));
+ T.forEach((t,i)=>D[t]=r[i].data||[]);drawA()}
+async function go(p,what){const{error}=await p;if(error)return msg('am',err(error));if(what)await sb.from('audit').insert({who:'الإدارة',what});loadA()}
+const SEL=(id)=>`<select id="${id}">${D.staff.filter(s=>s.active).map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select>`;
+function drawA(){
+ const S=D.settings[0]||{},rate=S.rate;
+ const bar=[['now','الآن'],['rep','التقرير'],['edit','تعديل الحضور'],['lv','إجازات وتسويات'],['po','النشر'],['set','الإعدادات']];
+ let h='';
+ if(sub==='now'){const t=today(),n=nowMin(),H=D.holidays.find(x=>x.day===t),fri=new Date(t+'T12:00').getDay()===5,stale=(Date.now()-new Date(S.last_ping))/864e5>4;
+  h=`<div class="card"><h2>الحالة الآن</h2>${stale?'<div class="msg bad">مرّ أكثر من 4 أيام بدون نشاط. اضغطي "تنشيط" حتى لا يتوقف المشروع.</div>':''}<button class="g" onclick="go(sb.from('settings').update({last_ping:new Date().toISOString()}).eq('id',1),'تنشيط')">تنشيط</button>
+  <div class="sc" style="margin-top:8px"><table><tr><th>الاسم</th><th>الحالة</th></tr>${D.staff.filter(s=>s.active).map(s=>{const r=D.records.find(x=>x.staff_id==s.id&&x.day===t);let z;
+   if(r&&r.out_t)z=`<span class="tag">انصرفت ${hm(r.out_t)}</span>`;else if(r)z=n>m(s.end_t)+30?`<span class="tag bad">لم تسجل الانصراف (حضرت ${hm(r.in_t)})</span>`:`<span class="tag ok">موجودة منذ ${hm(r.in_t)}</span>`;
+   else if(fri)z='<span class="tag">إجازة أسبوعية</span>';else if(H)z=`<span class="tag">${esc(H.name)}</span>`;else if(D.leaves.some(x=>x.staff_id==s.id&&x.day===t))z='<span class="tag">إجازة</span>';
+   else z=n-m(s.start_t)>=S.alert_min?`<span class="tag bad">لم تسجل حضورها (${n-m(s.start_t)} د بعد الميعاد)</span>`:'<span class="tag w">لم تسجل بعد</span>';
+   return`<tr><td>${esc(s.name)}</td><td>${z}</td></tr>`}).join('')}</table></div></div>`}
+ if(sub==='rep')h=`<div class="card"><h2>التقرير الشهري</h2><input type="month" value="${mk}" onchange="mk=this.value;drawA()"><div class="sc" style="margin-top:8px"><table><tr><th>الاسم</th><th>حضور</th><th>مرات التأخير</th><th>دقائق التأخير</th><th>انصراف مبكر</th><th>غياب</th><th>تسويات</th><th>الخصم</th><th>الصافي</th></tr>${D.staff.map(s=>{const a=stat(s,D.records,D.leaves,D.holidays,D.adjustments,mk,rate);return`<tr><td>${esc(s.name)}</td><td>${a.R.length}</td><td>${a.lc}</td><td>${a.late}</td><td>${a.early}</td><td title="${a.ab.join(' ')}">${a.ab.length}</td><td>${a.a}</td><td>${a.ded}</td><td>${a.net}</td></tr>`}).join('')}</table></div></div>`;
+ if(sub==='edit')h=`<div class="card"><h2>تعديل أو حذف تسجيل</h2><label>الموظفة</label>${SEL('es')}<label>التاريخ</label><input id="ed" type="date" value="${today()}"><div class="row"><div><label>الحضور</label><input id="ei" type="time"></div><div><label>الانصراف</label><input id="eo" type="time"></div></div><label>السبب</label><input id="er"><div class="row" style="margin-top:10px"><button onclick="saveRec()">حفظ</button><button class="g" onclick="delRec()">حذف التسجيل</button></div></div>
+  <div class="card"><h2>سجل التعديلات</h2><div class="sc"><table>${D.audit_rows?'':''}<tr><td id="au">جارٍ التحميل...</td></tr></table></div></div>`;
+ if(sub==='lv')h=`<div class="card"><h2>تسجيل إجازة</h2><label>الموظفة</label>${SEL('ls')}<div class="row"><div><label>من</label><input id="lf" type="date" value="${today()}"></div><div><label>إلى</label><input id="lt" type="date" value="${today()}"></div></div><button style="width:100%;margin-top:10px" onclick="addLv()">تسجيل</button></div>
+  <div class="card"><h2>إجازة رسمية</h2><div class="row"><input id="hd" type="date"><input id="hn" placeholder="الاسم"></div><button style="width:100%;margin-top:10px" onclick="go(sb.from('holidays').upsert({day:$('#hd').value,name:$('#hn').value||'إجازة رسمية'}),'إجازة رسمية '+$('#hd').value)">إضافة</button>${D.holidays.map(x=>`<div>${x.day} ${esc(x.name)} <button class="g" onclick="go(sb.from('holidays').delete().eq('day','${x.day}'))">حذف</button></div>`).join('')}</div>
+  <div class="card"><h2>إجازات مسجلة</h2>${D.leaves.slice(-30).map(x=>`<div>${esc(nm(x.staff_id))} ${x.day} <button class="g" onclick="go(sb.from('leaves').delete().eq('staff_id',${x.staff_id}).eq('day','${x.day}'))">حذف</button></div>`).join('')}</div>
+  <div class="card"><h2>خصم أو مكافأة يدوية (مثل خصم الغياب)</h2><label>الموظفة</label>${SEL('as')}<div class="row"><select id="at"><option>خصم</option><option>مكافأة</option></select><input id="aa" type="number" placeholder="المبلغ"></div><input id="an" placeholder="السبب" style="margin-top:8px"><button style="width:100%;margin-top:10px" onclick="addAdj()">تسجيل</button>${D.adjustments.slice(-20).map(x=>`<div>${esc(nm(x.staff_id))} ${x.day}: ${x.amount} ${esc(x.note)} <button class="g" onclick="go(sb.from('adjustments').delete().eq('id',${x.id}),'حذف تسوية')">حذف</button></div>`).join('')}</div>`;
+ if(sub==='po'){const w=wk(today());h=`<div class="card"><h2>مطلوب هذا الأسبوع</h2><label>الموظفة</label>${SEL('ps')}<div class="row"><div><label>بداية الأسبوع (السبت)</label><input id="pw" type="date" value="${w}"></div><div><label>المهمة</label><select id="pt">${D.task_types.filter(x=>x.active).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></div><div><label>العدد</label><input id="pn" type="number" value="1"></div></div><button style="width:100%;margin-top:10px" onclick="go(sb.from('task_plan').upsert({staff_id:+$('#ps').value,week:$('#pw').value,type_id:+$('#pt').value,times:+$('#pn').value},{onConflict:'staff_id,week,type_id'}),'تحديد مهمة')">حفظ</button></div>
+  <div class="card"><h2>المنشورات (آخر 40)</h2><div class="sc"><table><tr><th>الموظفة</th><th>المهمة</th><th>اليوم</th><th>الحالة</th><th></th></tr>${D.task_posts.slice(-40).reverse().map(x=>{const z=tst(x);return`<tr><td>${esc(nm(x.staff_id))}</td><td>${esc(tn(x.type_id))}</td><td>${x.day}</td><td><span class="tag ${z[1]}">${z[0]}</span></td><td><button class="ok" onclick="go(sb.from('task_posts').update({status:'confirmed'}).eq('id',${x.id}),'تأكيد نشر')">تأكيد</button> <button class="g" onclick="go(sb.from('task_posts').update({status:'rejected'}).eq('id',${x.id}),'عدم نشر')">لم تنشر</button></td></tr>`}).join('')}</table></div></div>`}
+ if(sub==='set')h=`<div class="card"><h2>القواعد</h2><div class="row"><div><label>خصم الدقيقة (جنيه)</label><input type="number" step="0.25" value="${S.rate}" onchange="go(sb.from('settings').update({rate:+this.value}).eq('id',1),'تغيير خصم الدقيقة')"></div><div><label>التنبيه بعد (دقيقة)</label><input type="number" value="${S.alert_min}" onchange="go(sb.from('settings').update({alert_min:+this.value}).eq('id',1))"></div></div></div>
+  <div class="card"><h2>موظفة جديدة</h2><div class="row"><input id="nn" placeholder="الاسم (أ. ...)"><select id="nc"><option>مدرسة</option><option>مساعدة</option><option>مديرة</option></select><input id="ns" type="number" placeholder="الراتب"></div><button style="width:100%;margin-top:10px" onclick="go(sb.from('staff').insert({name:$('#nn').value,cat:$('#nc').value,salary:+$('#ns').value||0}),'إضافة موظفة')">إضافة</button></div>
+  ${D.staff.map(s=>{const I=(f,l,t='text')=>`<div><label>${l}</label><input type="${t}" value="${esc(t==='time'?hm(s[f]):s[f])}" onchange="go(sb.from('staff').update({${f}:${t==='number'?'+this.value':'this.value'}}).eq('id',${s.id}),'تعديل ${l}: ${esc(s.name)}')"></div>`;
+   return`<div class="card"><b>${esc(s.name)}</b> ${s.active?'':'<span class="tag bad">موقوفة</span>'}<div class="row">${I('name','الاسم')}${I('cls','الفصل')}${I('salary','الراتب','number')}</div><div class="row">${I('start_t','الحضور','time')}${I('end_t','الانصراف','time')}${I('grace','السماح','number')}</div><div class="row">${I('pin','الرقم السري')}${I('pass','كلمة المرور')}</div>
+   <div class="row" style="margin-top:8px"><button class="g" onclick="go(sb.from('staff').update({active:${!s.active}}).eq('id',${s.id}),'${s.active?'إيقاف':'تفعيل'} ${esc(s.name)}')">${s.active?'إيقاف':'تفعيل'}</button><button class="g" onclick="if(confirm('حذف نهائي لكل بيانات ${esc(s.name)}؟'))go(sb.from('staff').delete().eq('id',${s.id}),'حذف ${esc(s.name)}')">حذف نهائي</button></div></div>`}).join('')}
+  <div class="card"><h2>مهام النشر</h2>${D.task_types.map(x=>`<div>${esc(x.name)} <button class="g" onclick="go(sb.from('task_types').update({active:${!x.active}}).eq('id',${x.id}))">${x.active?'إيقاف':'تفعيل'}</button></div>`).join('')}<div class="row" style="margin-top:8px"><input id="tt" placeholder="مهمة جديدة"><button onclick="go(sb.from('task_types').insert({name:$('#tt').value}))">إضافة</button></div></div>
+  <div class="card"><h2>أجهزة التسجيل</h2><div class="row"><input id="dl" placeholder="اسم الجهاز"><button onclick="addDev()">تفعيل جهاز جديد</button></div>${D.devices.map(x=>`<div style="margin-top:8px">${esc(x.label)}<input readonly value="${location.origin+location.pathname}?k=${x.token}" onclick="this.select()"><button class="g" onclick="go(sb.from('devices').delete().eq('token','${x.token}'),'إلغاء جهاز')">إلغاء الجهاز</button></div>`).join('')}</div>
+  <div class="card"><h2>نسخة احتياطية</h2><button onclick="backup()">تنزيل نسخة احتياطية</button></div>`;
+ V(`<div class="sub">${bar.map(([k,t])=>`<button class="${sub===k?'on':''}" onclick="sub='${k}';drawA()">${t}</button>`).join('')}</div><div id="am"></div>${h}<button class="g" style="width:100%" onclick="sb.auth.signOut().then(admin)">تسجيل الخروج</button>`);
+ if(sub==='edit')sb.from('audit').select('*').order('id',{ascending:false}).limit(40).then(r=>{$('#au').parentElement.parentElement.innerHTML='<tr><th>الوقت</th><th>التفاصيل</th></tr>'+(r.data||[]).map(x=>`<tr><td>${new Date(x.at).toLocaleString('ar-EG')}</td><td>${esc(x.what)}</td></tr>`).join('')})}
+function saveRec(){const s=+$('#es').value,d=$('#ed').value,i=$('#ei').value,o=$('#eo').value,r=$('#er').value.trim();if(!d||!i||!r)return msg('am','أكملي التاريخ والحضور والسبب.');go(sb.from('records').upsert({staff_id:s,day:d,in_t:i,out_t:o||null,edited:true},{onConflict:'staff_id,day'}),`تعديل تسجيل ${nm(s)} ${d}: ${r}`)}
+function delRec(){const s=+$('#es').value,d=$('#ed').value,r=$('#er').value.trim();if(!r)return msg('am','اكتبي السبب.');go(sb.from('records').delete().eq('staff_id',s).eq('day',d),`حذف تسجيل ${nm(s)} ${d}: ${r}`)}
+function addLv(){const s=+$('#ls').value;let d=$('#lf').value,e=$('#lt').value,rows=[];if(!d||!e||e<d)return msg('am','تحقق من التواريخ.');while(d<=e){rows.push({staff_id:s,day:d});d=addD(d,1)}go(sb.from('leaves').upsert(rows),`إجازة ${nm(s)} ${rows.length} يوم`)}
+function addAdj(){const a=+$('#aa').value;if(!a)return msg('am','أدخلي المبلغ.');const s=+$('#as').value,t=$('#at').value;go(sb.from('adjustments').insert({staff_id:s,amount:t==='خصم'?a:-a,note:$('#an').value}),`${t} يدوي ${a} على ${nm(s)}`)}
+function addDev(){go(sb.from('devices').insert({token:crypto.randomUUID(),label:$('#dl').value||'جهاز'}),'تفعيل جهاز')}
+function backup(){const b=new Blob([JSON.stringify(D)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup-'+today()+'.json';a.click()}
+
+function home(){V(`<div class="card"><h2>اختاري الصفحة</h2><div class="names"><a class="btn" href="#kiosk">شاشة التسجيل</a><a class="btn g" href="#profile">الملف الشخصي</a><a class="btn g" href="#admin">لوحة الإدارة</a></div></div>`)}
+const qs=new URLSearchParams(location.search);
+if(qs.get('k')){try{localStorage.setItem('dev',qs.get('k'))}catch(e){}history.replaceState(null,'',location.pathname+'#kiosk')}
+function render(){({kiosk,profile,admin})[location.hash.slice(1)]?.()||home()}
+if(sb){addEventListener('hashchange',render);render()}
+</script></body></html>
